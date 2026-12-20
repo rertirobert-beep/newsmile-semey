@@ -12,11 +12,17 @@ export const metadata: Metadata = {
   description: `${client.tagline.ru}. ${client.trust.ru}. ${client.address.ru}.`,
   openGraph: { title: client.name, description: client.tagline.ru, images: [client.images.hero] },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: client.accent };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: client.theme.ink };
+
+const t = client.theme;
+const themeVars = {
+  "--ink": t.ink, "--ink-hover": t.inkHover, "--ink-2": t.ink2, "--porcelain": t.porcelain, "--muted": t.muted, "--line": t.line,
+  "--gold": t.gold, "--gold-deep": t.goldDeep, "--gold-soft": t.goldSoft, "--wa-icon": t.waIcon, "--emerald-deep": t.emerald,
+} as React.CSSProperties;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={manrope.variable} style={{ ["--accent" as string]: client.accent }}>
+    <html lang="ru" className={manrope.variable} style={themeVars}>
       <body>
         <LangProvider>{children}</LangProvider>
       </body>

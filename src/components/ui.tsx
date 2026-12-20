@@ -34,12 +34,12 @@ export function VisitTracker() {
 export function LangSwitch({ dark = false }: { dark?: boolean }) {
   const { lang, setLang } = useLang();
   return (
-    <div className={`inline-flex rounded-full p-0.5 text-sm font-semibold ${dark ? "bg-white/15 text-white" : "border border-slate-200 bg-white"}`}>
+    <div className={`inline-flex rounded-full p-0.5 text-sm font-semibold ${dark ? "bg-white/15 text-white" : "border border-line bg-white"}`}>
       {(["ru", "kz"] as const).map((l) => (
         <button
           key={l}
           onClick={() => setLang(l)}
-          className={`rounded-full px-3 py-1 transition ${lang === l ? (dark ? "bg-white text-accent" : "bg-accent text-white") : dark ? "text-white/80" : "text-slate-500 hover:text-ink"}`}
+          className={`rounded-full px-3 py-1 transition ${lang === l ? (dark ? "bg-white text-ink" : "bg-ink text-white") : dark ? "text-white/80" : "text-muted hover:text-ink"}`}
         >
           {l.toUpperCase()}
         </button>
@@ -60,7 +60,7 @@ export function WhatsAppButton({
       onClick={() => track("whatsapp", { lang, ...(detail ? { detail } : {}) })}
       className={`inline-flex items-center justify-center gap-2 font-semibold transition active:scale-[.98] ${className}`}
     >
-      {icon && <WhatsAppIcon className="h-5 w-5 shrink-0" />}
+      {icon && <WhatsAppIcon className="h-5 w-5 shrink-0 text-wa-icon" />}
       {children ?? client.ui.bookWa[lang]}
     </a>
   );
@@ -76,7 +76,7 @@ export function Img({ src, alt, className = "", fallback }: { src: string; alt: 
   }, []);
   if (!ok)
     return (
-      <div className={`flex items-center justify-center bg-gradient-to-br from-accent/15 via-soft to-white text-accent/50 ${className}`} role="img" aria-label={alt}>
+      <div className={`flex items-center justify-center bg-gradient-to-br from-gold-soft via-porcelain to-white text-gold/60 ${className}`} role="img" aria-label={alt}>
         {fallback ?? <Smile className="h-1/3 w-1/3 max-h-24 max-w-24" strokeWidth={1.2} />}
       </div>
     );
@@ -86,8 +86,10 @@ export function Img({ src, alt, className = "", fallback }: { src: string; alt: 
 
 export function Logo({ size = 64, ring = false }: { size?: number; ring?: boolean }) {
   return (
-    <div style={{ width: size, height: size }} className={`shrink-0 overflow-hidden rounded-full bg-white ${ring ? "ring-4 ring-white/40 shadow-2xl" : "ring-1 ring-slate-200"}`}>
-      <Img src={client.images.logo} alt={client.name} className="h-full w-full object-cover" fallback={<Smile className="h-1/2 w-1/2" />} />
+    <div style={{ width: size, height: size }} className={`shrink-0 rounded-full bg-white ${ring ? "p-1.5 ring-4 ring-white/20 shadow-2xl" : "ring-1 ring-line"}`}>
+      <div className="h-full w-full overflow-hidden rounded-full">
+        <Img src={client.images.logo} alt={client.name} className="h-full w-full object-cover" fallback={<Smile className="h-1/2 w-1/2" />} />
+      </div>
     </div>
   );
 }
@@ -116,10 +118,10 @@ export function OpenStatus({ dark = false, className = "" }: { dark?: boolean; c
   if (!open) return <span className={`inline-block h-7 ${className}`} />;
   const text = open.on ? fill(client.ui.openNow[lang], { t: open.until }) : client.ui.closedNow[lang];
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${dark ? "bg-white/15 text-white" : "bg-white text-ink shadow-sm ring-1 ring-slate-200"} ${className}`}>
+    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${dark ? "bg-white/15 text-white" : "bg-white text-ink shadow-sm ring-1 ring-line"} ${className}`}>
       <span className="relative flex h-2 w-2">
-        {open.on && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />}
-        <span className={`relative inline-flex h-2 w-2 rounded-full ${open.on ? "bg-emerald-500" : "bg-slate-400"}`} />
+        {open.on && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa-icon opacity-75" />}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${open.on ? "bg-wa-icon" : "bg-muted/50"}`} />
       </span>
       {text}
     </span>

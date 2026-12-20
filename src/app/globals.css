@@ -1,12 +1,19 @@
 @import "tailwindcss";
 
+/* Токены темы приходят из src/config/client.ts (layout.tsx выставляет переменные); здесь — значения по умолчанию */
 @theme {
-  --color-accent: var(--accent);
-  --color-ink: #0b1b3a;
-  --color-soft: #f4f7fc;
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-2: var(--ink-2);
+  --color-porcelain: var(--porcelain);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
+  --color-wa-icon: var(--wa-icon);
+  --color-emerald-deep: var(--emerald-deep);
   --color-kaspi: #f14635;
-  --color-wa: #16a34a;
-  --color-wa-dark: #15803d;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --animate-float: float 6s ease-in-out infinite;
   --animate-rise: rise 0.7s ease-out both;
@@ -14,7 +21,10 @@
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 }
 
-:root { --accent: #1e40af; }
-body { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+:root {
+  --ink: #151619; --ink-hover: #26282e; --ink-2: #23262d; --porcelain: #f7f6f2; --muted: #5e6068; --line: #e6e4de;
+  --gold: #b6986c; --gold-deep: #8a6f43; --gold-soft: #f4efe6; --wa-icon: #22c55e; --emerald-deep: #156343;
+}
+body { background: #fff; color: var(--ink); -webkit-font-smoothing: antialiased; }
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 80px; }
