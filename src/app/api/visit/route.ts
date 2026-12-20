@@ -11,14 +11,14 @@ function device(ua: string) {
 }
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
-const TITLES: Record<string, string> = { visit: "👀 Визит", whatsapp: "💬 Клик WhatsApp", lang: "🌐 Смена языка" };
+const TITLES: Record<string, string> = { visit: "👀 Визит", whatsapp: "💬 Клик WhatsApp", lang: "🌐 Смена языка", form: "📝 Заявка из формы" };
 
 export async function POST(req: Request) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return NextResponse.json({ ok: false, reason: "not configured" });
 
-  let body: { type?: string; path?: string; lang?: string } = {};
+  let body: { type?: string; path?: string; lang?: string; detail?: string } = {};
   try { body = await req.json(); } catch {}
   const type = body.type && TITLES[body.type] ? body.type : "visit";
   const path = body.path === "/bio" ? "/bio" : "/";
@@ -34,6 +34,7 @@ export async function POST(req: Request) {
     `${TITLES[type]} — <b>${esc(client.name)}</b>`,
     `Страница: ${path}`,
     ...(type === "lang" && body.lang ? [`Язык: ${esc(body.lang.slice(0, 5).toUpperCase())}`] : []),
+    ...(body.detail ? [`Что: ${esc(String(body.detail).slice(0, 120))}`] : []),
     `Устройство: ${device(req.headers.get("user-agent") ?? "")}`,
     `Город: ${esc(city)}`,
   ];

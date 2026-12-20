@@ -11,7 +11,7 @@ function ignored() {
   return ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 }
 
-export function track(type: "visit" | "whatsapp" | "lang", extra: Record<string, string> = {}) {
+export function track(type: "visit" | "whatsapp" | "lang" | "form", extra: Record<string, string> = {}) {
   if (ignored()) return;
   try {
     fetch("/api/visit", {

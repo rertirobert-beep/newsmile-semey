@@ -3,8 +3,8 @@
 ## Что менять
 | Файл | Что |
 |---|---|
-| `src/config/client.ts` | **Всё**: название, город, адрес, телефон, WhatsApp, Instagram, `accent`, тексты RU/KZ, прайс, врач, график, акция, рассрочка, ссылка 2ГИС |
-| `public/images/logo.png`, `hero.jpg`, `doctor.jpg` | Фото (нет файла — покажется заглушка) |
+| `src/config/client.ts` | **Всё**: название, город, адрес, телефон, WhatsApp, Instagram, `accent`, тексты RU/KZ, услуги (иконка, описание, цена, «Популярно», текст WhatsApp), «Почему мы», врач, **отзывы** (сейчас примеры: `reviews.sample` → `false` после замены), рассрочка, форма записи, график и `hours` (для статуса «Открыто сейчас»), рейтинг, ссылки 2ГИС |
+| `public/images/logo.png` (квадрат, круглый), `hero.jpg` (портрет 4:5), `doctor.jpg` (портрет 4:5) | Фото (нет файла — покажется заглушка). `doctor.jpg` пока не добавлен |
 | Vercel → Environment Variables | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
 
 Остальной код не трогаем. Если у бизнеса нет врача/рассрочки — удалите соответствующую `<section>` в `src/app/page.tsx` и кнопку в `src/app/bio/page.tsx`.
@@ -25,6 +25,7 @@
 
 ## Чеклист деплоя на Vercel
 - [ ] `npm install && npm run build` проходит локально
+- [ ] Заменить примеры отзывов реальными, `reviews.sample: false`
 - [ ] Положить фото в `public/images/` (logo.png, hero.jpg, doctor.jpg)
 - [ ] Создать бота в @BotFather, взять токен; chat id — у @userinfobot (и нажать Start у бота)
 - [ ] Залить в новый GitHub-репозиторий → Vercel → Add New Project → Import

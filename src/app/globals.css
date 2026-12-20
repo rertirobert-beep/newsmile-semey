@@ -2,8 +2,17 @@
 
 @theme {
   --color-accent: var(--accent);
+  --color-ink: #0b1b3a;
+  --color-soft: #f4f7fc;
+  --color-kaspi: #f14635;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise 0.7s ease-out both;
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 }
 
-:root { --accent: #1E40AF; }
-body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+:root { --accent: #1e40af; }
+body { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 80px; }
