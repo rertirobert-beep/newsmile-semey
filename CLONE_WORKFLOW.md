@@ -3,8 +3,8 @@
 ## Что менять
 | Файл | Что |
 |---|---|
-| `src/config/client.ts` | **Всё**: название, город, адрес, телефон, WhatsApp, Instagram, `accent`, тексты RU/KZ, услуги (иконка, описание, цена, «Популярно», текст WhatsApp), «Почему мы», врач, **отзывы** (сейчас примеры: `reviews.sample` → `false` после замены), рассрочка, форма записи, график и `hours` (для статуса «Открыто сейчас»), рейтинг, ссылки 2ГИС |
-| `public/images/logo.png` (квадрат, круглый), `hero.jpg` (портрет 4:5), `doctor.jpg` (портрет 4:5) | Фото (нет файла — покажется заглушка). `doctor.jpg` пока не добавлен |
+| `src/config/client.ts` | **Всё**: название, город, адрес, телефон, WhatsApp, Instagram, `accent`, тексты RU/KZ, услуги (иконка, описание, цена, «Популярно», текст WhatsApp), «Почему мы», врачи (`doctors[]`), **отзывы** (`reviews.sample: true` покажет пометку «Примеры отзывов»), рассрочка, форма записи, график и `hours` (для статуса «Открыто сейчас»), рейтинг, ссылки 2ГИС |
+| `public/images/logo.png` (квадрат, круглый), `hero.jpg` (портрет 4:5), `doctor-1.jpg`, `doctor-2.jpg`… (портрет 4:5, по одному на врача из `doctors[]`) | Фото (нет файла — покажется заглушка) |
 | Vercel → Environment Variables | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` |
 
 Остальной код не трогаем. Если у бизнеса нет врача/рассрочки — удалите соответствующую `<section>` в `src/app/page.tsx` и кнопку в `src/app/bio/page.tsx`.
@@ -25,8 +25,8 @@
 
 ## Чеклист деплоя на Vercel
 - [ ] `npm install && npm run build` проходит локально
-- [ ] Заменить примеры отзывов реальными, `reviews.sample: false`
-- [ ] Положить фото в `public/images/` (logo.png, hero.jpg, doctor.jpg)
+- [ ] Заменить тексты отзывов реальными (пока там примеры; пометка скрыта через `reviews.sample: false`)
+- [ ] Положить фото в `public/images/` (logo.png, hero.jpg, doctor-N.jpg)
 - [ ] Создать бота в @BotFather, взять токен; chat id — у @userinfobot (и нажать Start у бота)
 - [ ] Залить в новый GitHub-репозиторий → Vercel → Add New Project → Import
 - [ ] Environment Variables: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (Production) → Deploy

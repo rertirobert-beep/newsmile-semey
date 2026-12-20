@@ -1,14 +1,16 @@
 "use client";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Check, ExternalLink, MapPin, Phone, Send, Star } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Clock, ExternalLink, MapPin, Phone, Star } from "lucide-react";
 import { client, waLink } from "@/config/client";
 import { useLang } from "@/lib/lang";
 import { track } from "@/lib/track";
-import { fill, Icon, Img, KaspiBadge, LangSwitch, Logo, OpenStatus, VisitTracker, WhatsAppButton } from "@/components/ui";
+import { fill, Icon, Img, KaspiBadge, LangSwitch, Logo, OpenStatus, VisitTracker, WhatsAppButton, WhatsAppIcon } from "@/components/ui";
 
 const btnBase = "inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 font-semibold transition active:scale-[.98]";
 const btnPrimary = `${btnBase} bg-accent text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30`;
+const btnWa = `${btnBase} bg-wa text-white shadow-lg shadow-wa/25 hover:-translate-y-0.5 hover:bg-wa-dark`;
 const btnGhost = `${btnBase} border border-slate-200 bg-white text-ink hover:border-accent/40 hover:text-accent`;
+const field = "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/10";
 const card = "rounded-3xl border border-slate-100 bg-white shadow-[0_8px_30px_-12px_rgba(30,64,175,.15)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_-12px_rgba(30,64,175,.25)]";
 
 function Section({ id, soft, children }: { id?: string; soft?: boolean; children: ReactNode }) {
@@ -26,6 +28,11 @@ const H2 = ({ children }: { children: ReactNode }) => <h2 className="text-3xl fo
 export default function Home() {
   const { lang } = useLang();
   const u = client.ui;
+  const [doctor, setDoctor] = useState(-1);
+  const chooseDoctor = (i: number) => {
+    setDoctor(i);
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <main>
@@ -37,7 +44,7 @@ export default function Home() {
           <a href="#" className="flex items-center gap-3">
             <Logo size={42} />
             <span className="hidden font-extrabold leading-tight sm:block">{client.name}</span>
-            <span className="font-extrabold sm:hidden">{client.shortName}</span>
+            <span className="whitespace-nowrap font-extrabold sm:hidden">{client.shortName}</span>
           </a>
           <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
             {client.nav.map((n) => (
@@ -65,14 +72,14 @@ export default function Home() {
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">{client.heroTitle[lang]}</h1>
             <p className="mt-5 max-w-xl text-lg text-slate-600">{client.subtitle[lang]}</p>
 
-            <div className="mt-7 max-w-xl rounded-3xl bg-gradient-to-br from-accent to-[#1d3a99] p-5 text-white shadow-xl shadow-accent/25">
-              <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">{client.promo.badge[lang]}</span>
-              <p className="mt-2 text-xl font-extrabold leading-snug md:text-2xl">{client.promo.title[lang]}</p>
-              <p className="mt-1 text-sm text-white/80">{client.promo.note[lang]}</p>
+            <div className="mt-7 max-w-xl rounded-2xl border border-accent/15 border-l-4 border-l-accent bg-white p-5 shadow-sm">
+              <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">{client.promo.badge[lang]}</span>
+              <p className="mt-2 text-xl font-extrabold leading-snug text-ink md:text-2xl">{client.promo.title[lang]}</p>
+              <p className="mt-1 text-sm text-slate-500">{client.promo.note[lang]}</p>
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <WhatsAppButton detail="hero" className={btnPrimary} />
+              <WhatsAppButton detail="hero" className={btnWa} />
               <a href="#services" className={btnGhost}>{u.seePrices[lang]} <ArrowRight className="h-4 w-4" /></a>
             </div>
           </div>
@@ -151,22 +158,32 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Doctor */}
-      <Section id="doctor">
-        <div className={`${card} grid overflow-hidden hover:translate-y-0 md:grid-cols-[.8fr_1.2fr]`}>
-          <Img src={client.images.doctor} alt={client.doctor.name[lang]} className="aspect-[4/5] h-full w-full object-cover md:aspect-auto md:min-h-[420px]" />
-          <div className="flex flex-col justify-center p-7 md:p-12">
-            <Kicker>{client.doctor.title[lang]}</Kicker>
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight">{client.doctor.name[lang]}</h2>
-            <p className="mt-2 text-lg font-semibold text-accent">{client.doctor.role[lang]}</p>
-            <p className="mt-1 text-slate-500">{client.doctor.exp[lang]} · {client.doctor.hours[lang]}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {client.doctor.tags.map((t, i) => (
-                <span key={i} className="rounded-full bg-soft px-3.5 py-1.5 text-sm font-semibold text-ink ring-1 ring-slate-200">{t[lang]}</span>
-              ))}
-            </div>
-            <WhatsAppButton text={client.doctor.wa[lang]} detail="doctor" className={`${btnPrimary} mt-7 self-start`}>{client.doctor.cta[lang]}</WhatsAppButton>
-          </div>
+      {/* Doctors */}
+      <Section id="doctors">
+        <div className="text-center">
+          <Kicker>{u.doctorsKicker[lang]}</Kicker>
+          <H2>{u.doctorsTitle[lang]}</H2>
+        </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
+          {client.doctors.map((d, i) => (
+            <article key={i} className={`${card} flex w-full flex-col overflow-hidden sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]`}>
+              <Img src={d.photo} alt={d.name[lang]} className="aspect-[4/5] w-full object-cover object-top" />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-extrabold leading-snug">{d.name[lang]}</h3>
+                <p className="mt-1 font-semibold text-accent">{d.role[lang]}</p>
+                <p className="mt-2 text-sm font-semibold text-ink">{d.exp[lang]}</p>
+                <p className="mt-1 flex items-start gap-1.5 text-sm text-slate-500"><Clock className="mt-0.5 h-4 w-4 shrink-0" /> {d.hours[lang]}</p>
+                <div className="mt-4 flex flex-1 flex-wrap content-start gap-2">
+                  {d.tags.map((t, k) => (
+                    <span key={k} className="rounded-full bg-soft px-3 py-1 text-xs font-semibold text-ink ring-1 ring-slate-200">{t[lang]}</span>
+                  ))}
+                </div>
+                <button type="button" onClick={() => chooseDoctor(i)} className={`${btnPrimary} mt-6 w-full`}>
+                  {u.chooseDoctor[lang]} <ArrowDown className="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </Section>
 
@@ -201,7 +218,7 @@ export default function Home() {
           <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0A1B52] via-[#12307f] to-accent p-8 text-white shadow-2xl shadow-accent/30 md:p-14">
             <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
             <KaspiBadge className="text-lg md:text-xl" />
-            <h2 className="mt-5 max-w-2xl text-3xl font-extrabold leading-tight md:text-4xl">{client.installment.title[lang]}</h2>
+            <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">{client.installment.title[lang]}</h2>
             <p className="mt-3 max-w-xl text-white/80">{client.installment.text[lang]}</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-3">
               {client.installment.points.map((p, i) => (
@@ -217,7 +234,7 @@ export default function Home() {
         </div>
       </section>
 
-      <BookingForm />
+      <BookingForm doctor={doctor} setDoctor={setDoctor} />
 
       {/* Contacts */}
       <Section id="contacts">
@@ -253,56 +270,66 @@ export default function Home() {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-100 bg-white/90 p-3 backdrop-blur-xl md:hidden">
-        <WhatsAppButton detail="sticky" className={`${btnPrimary} w-full`} />
+        <WhatsAppButton detail="sticky" className={`${btnWa} w-full`} />
       </div>
     </main>
   );
 }
 
-function BookingForm() {
+function Select({ label, value, onChange, children }: { label: string; value: number; onChange: (v: number) => void; children: ReactNode }) {
+  return (
+    <label className="block text-sm font-semibold">
+      {label}
+      <span className="relative mt-1.5 block">
+        <select value={value} onChange={(e) => onChange(Number(e.target.value))} className={`${field} appearance-none pr-10 font-normal`}>
+          {children}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+      </span>
+    </label>
+  );
+}
+
+function BookingForm({ doctor, setDoctor }: { doctor: number; setDoctor: (i: number) => void }) {
   const { lang } = useLang();
   const b = client.booking;
   const [name, setName] = useState("");
   const [service, setService] = useState(-1);
   const [time, setTime] = useState(0);
-  const field = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/10";
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const svc = service < 0 ? b.anyService : client.services.items[service].name;
-    const msg = fill(b.message[lang], { name: name.trim() || b.noName[lang], service: svc[lang], time: b.times[time][lang] });
-    track("form", { lang, detail: `${svc.ru} · ${b.times[time].ru}` });
+    const doc = doctor < 0 ? b.anyDoctor : client.doctors[doctor].name;
+    const msg = fill(b.message[lang], { name: name.trim() || b.noName[lang], service: svc[lang], doctor: doc[lang], time: b.times[time][lang] });
+    track("form", { lang, detail: `${svc.ru} · ${doc.ru} · ${b.times[time].ru}` });
     window.open(waLink(lang, msg), "_blank", "noopener,noreferrer");
   }
 
   return (
-    <Section soft>
-      <div className="mx-auto max-w-2xl">
+    <Section id="booking" soft>
+      <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <H2>{b.title[lang]}</H2>
           <p className="mt-3 text-slate-500">{b.text[lang]}</p>
         </div>
-        <form onSubmit={submit} className={`${card} mt-8 space-y-4 p-6 hover:translate-y-0 md:p-8`}>
+        <form onSubmit={submit} className={`${card} mt-8 grid gap-4 p-6 hover:translate-y-0 sm:grid-cols-2 md:p-8`}>
           <label className="block text-sm font-semibold">
             {b.name[lang]}
             <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" className={`${field} mt-1.5 font-normal`} />
           </label>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm font-semibold">
-              {b.service[lang]}
-              <select value={service} onChange={(e) => setService(Number(e.target.value))} className={`${field} mt-1.5 font-normal`}>
-                <option value={-1}>{b.anyService[lang]}</option>
-                {client.services.items.map((s, i) => <option key={i} value={i}>{s.name[lang]}</option>)}
-              </select>
-            </label>
-            <label className="block text-sm font-semibold">
-              {b.time[lang]}
-              <select value={time} onChange={(e) => setTime(Number(e.target.value))} className={`${field} mt-1.5 font-normal`}>
-                {b.times.map((t, i) => <option key={i} value={i}>{t[lang]}</option>)}
-              </select>
-            </label>
-          </div>
-          <button type="submit" className={`${btnPrimary} w-full`}><Send className="h-5 w-5" /> {b.submit[lang]}</button>
+          <Select label={b.time[lang]} value={time} onChange={setTime}>
+            {b.times.map((t, i) => <option key={i} value={i}>{t[lang]}</option>)}
+          </Select>
+          <Select label={b.service[lang]} value={service} onChange={setService}>
+            <option value={-1}>{b.anyService[lang]}</option>
+            {client.services.items.map((s, i) => <option key={i} value={i}>{s.name[lang]}</option>)}
+          </Select>
+          <Select label={b.doctor[lang]} value={doctor} onChange={setDoctor}>
+            <option value={-1}>{b.anyDoctor[lang]}</option>
+            {client.doctors.map((d, i) => <option key={i} value={i}>{d.name[lang]}</option>)}
+          </Select>
+          <button type="submit" className={`${btnWa} sm:col-span-2`}><WhatsAppIcon className="h-5 w-5" /> {b.submit[lang]}</button>
         </form>
       </div>
     </Section>
