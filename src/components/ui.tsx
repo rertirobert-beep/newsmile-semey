@@ -128,6 +128,15 @@ export function OpenStatus({ dark = false, className = "" }: { dark?: boolean; c
   );
 }
 
+/** Текущий год: в статическом HTML — год сборки; после загрузки страницы текст сам обновляется до актуального (без пересборки). */
+export function Year() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (ref.current) ref.current.textContent = String(new Date().getFullYear());
+  }, []);
+  return <span ref={ref} suppressHydrationWarning>{new Date().getFullYear()}</span>;
+}
+
 export const KaspiBadge = ({ className = "" }: { className?: string }) => (
   <span className={`inline-flex items-center rounded-lg bg-kaspi px-2.5 py-1 font-extrabold tracking-tight text-white ${className}`}>Kaspi 0-0-12</span>
 );

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, Check, ChevronDown, Clock, ExternalLink, MapPin,
 import { client, waLink } from "@/config/client";
 import { useLang } from "@/lib/lang";
 import { track } from "@/lib/track";
-import { fill, Icon, Img, KaspiBadge, LangSwitch, Logo, OpenStatus, VisitTracker, WhatsAppButton, WhatsAppIcon } from "@/components/ui";
+import { fill, Icon, Img, KaspiBadge, LangSwitch, Logo, OpenStatus, VisitTracker, WhatsAppButton, WhatsAppIcon, Year } from "@/components/ui";
 
 const btnBase = "inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 font-semibold transition active:scale-[.98]";
 const btnPrimary = `${btnBase} bg-ink text-white shadow-lg shadow-ink/20 hover:-translate-y-0.5 hover:bg-ink-hover hover:shadow-xl`;
@@ -264,7 +264,7 @@ export default function Home() {
 
       <footer className="border-t border-line bg-porcelain">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 pb-28 text-sm text-muted md:flex-row md:pb-8">
-          <span>© {new Date().getFullYear()} {client.name}</span>
+          <span>© <Year /> {client.name}</span>
           <a href={client.instagramUrl} className="font-semibold hover:text-ink" target="_blank" rel="noopener noreferrer">Instagram @{client.instagram}</a>
         </div>
       </footer>
