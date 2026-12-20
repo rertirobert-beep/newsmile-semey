@@ -96,7 +96,7 @@ export default function Home() {
               <p className="mt-1.5 text-xs font-semibold text-muted">{client.installment.points[0][lang]}</p>
             </div>
             <div className="absolute -right-2 bottom-10 flex animate-float items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-line [animation-delay:1.5s] sm:-right-6">
-              <Star className="h-5 w-5 fill-gold text-gold" />
+              <Star className="h-5 w-5 fill-star text-star" />
               <span className="text-sm font-bold">{fill(u.rating[lang], { r: client.rating })}</span>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function Home() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {client.reviews.items.map((r, i) => (
             <figure key={i} className={`${card} p-6`}>
-              <div className="flex gap-0.5">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="h-5 w-5 fill-gold text-gold" />)}</div>
+              <div className="flex gap-0.5">{Array.from({ length: 5 }, (_, k) => <Star key={k} className="h-5 w-5 fill-star text-star" />)}</div>
               <blockquote className="mt-4 leading-relaxed text-ink/80">«{r.text[lang]}»</blockquote>
               <figcaption className="mt-5 flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-soft font-bold text-gold-deep">{r.name[lang][0]}</span>

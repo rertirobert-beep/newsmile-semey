@@ -17,7 +17,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 const t = client.theme;
 const themeVars = {
   "--ink": t.ink, "--ink-hover": t.inkHover, "--ink-2": t.ink2, "--porcelain": t.porcelain, "--muted": t.muted, "--line": t.line,
-  "--gold": t.gold, "--gold-deep": t.goldDeep, "--gold-soft": t.goldSoft, "--wa-icon": t.waIcon, "--emerald-deep": t.emerald,
+  "--gold": t.gold, "--gold-deep": t.goldDeep, "--gold-soft": t.goldSoft, "--star": t.star, "--wa-icon": t.waIcon, "--emerald-deep": t.emerald,
 } as React.CSSProperties;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
